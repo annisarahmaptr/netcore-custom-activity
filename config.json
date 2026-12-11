@@ -1,0 +1,81 @@
+{
+  "workflowApiVersion": "1.1",
+  "metaData": {
+    "icon": "https://netcore-custom-activit.vercel.app/icon.png",
+    "category": "message",
+    "isConfigured": false
+  },
+  "type": "REST",
+  "lang": {
+    "en-US": {
+      "name": "Netcore Email",
+      "description": "Kirim email via Netcore dari Journey Builder"
+    }
+  },
+  "arguments": {
+    "execute": {
+      "inArguments": [],
+      "outArguments": [],
+      "url": "https://netcore-custom-activit.vercel.app/execute",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false,
+      "timeout": 10000,
+      "retryCount": 0,
+      "retryDelay": 0,
+      "concurrentRequests": 5
+    }
+  },
+  "configurationArguments": {
+    "save": {
+      "url": "https://netcore-custom-activit.vercel.app/save",
+      "verb": "POST",
+      "useJwt": false
+    },
+    "publish": {
+      "url": "https://netcore-custom-activit.vercel.app/publish",
+      "verb": "POST",
+      "useJwt": false
+    },
+    "validate": {
+      "url": "https://netcore-custom-activit.vercel.app/validate",
+      "verb": "POST",
+      "useJwt": false
+    },
+    "stop": {
+      "url": "https://netcore-custom-activit.vercel.app/stop",
+      "verb": "POST",
+      "useJwt": false
+    }
+  },
+  "wizardSteps": [
+    {
+      "label": "Configuration",
+      "active": true
+    }
+  ],
+  "userInterfaces": {
+    "configModal": {
+      "height": 700,
+      "width": 860,
+      "fullscreen": false
+    }
+  },
+  "schema": {
+    "arguments": {
+      "execute": {
+        "inArguments": [],
+        "outArguments": []
+      }
+    }
+  },
+  "edit": {
+    "url": "https://netcore-custom-activit.vercel.app/index.html",
+    "height": 700,
+    "width": 860,
+    "isRequired": true
+  },
+  "url": "https://netcore-custom-activit.vercel.app/index.html"
+}
