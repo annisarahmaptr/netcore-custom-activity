@@ -10,7 +10,7 @@
     }
     body {
       margin: 0;
-      padding: 20px 24px 28px;
+      padding: 18px 24px 28px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: #16325c;
       background: #ffffff;
@@ -90,22 +90,16 @@
       padding-bottom: 5px;
     }
 
-    /* Bagian section ala OOTB */
+    /* Section Message Definition */
     .section-block {
       padding: 18px 0;
       border-bottom: 1px solid #e5e5e5;
-    }
-    .section-grid {
-      display: grid;
-      grid-template-columns: 175px 1fr;
-      gap: 16px;
-      align-items: start;
     }
     .section-label {
       font-size: 14px;
       font-weight: 500;
       color: #032d60;
-      line-height: 1.35;
+      margin-bottom: 12px;
     }
     .req {
       color: #ba0517;
@@ -113,11 +107,275 @@
       font-weight: 700;
     }
 
-    .card-box {
+    /* Empty state kompas ala OOTB */
+    .empty-state {
+      text-align: center;
+      padding: 14px 16px 22px;
+    }
+    .compass-svg {
+      width: 150px;
+      height: 125px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .empty-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 400;
+      color: #181818;
+    }
+    .empty-subtitle {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #444444;
+    }
+    .cta-group {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Tombol ala SLDS */
+    .btn-primary {
+      background: #0176d3;
+      color: #ffffff;
+      border: 1px solid #0176d3;
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #014486;
+      border-color: #014486;
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #0176d3;
+      border: 1px solid #c9c9c9;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #f3f3f3;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #0176d3;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Card ringkasan pesan terpilih */
+    .selected-card {
       border: 1px solid #c9c9c9;
       border-radius: 4px;
       padding: 14px 16px;
+      background: #fafaf9;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .selected-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0176d3;
+      margin-bottom: 4px;
+    }
+    .selected-meta {
+      font-size: 12px;
+      color: #444444;
+      line-height: 1.5;
+    }
+    .selected-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Sub-screen: Select a Message & Create An Email */
+    .subview {
+      display: none;
+      padding-top: 14px;
+    }
+    .subview.active {
+      display: block;
+    }
+    .summary-view.hidden {
+      display: none;
+    }
+    .subview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .subview-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-btn {
       background: #ffffff;
+      border: 1px solid #dddbda;
+      border-radius: 4px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      color: #444444;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      background: #f3f3f3;
+    }
+    .subview-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 400;
+      color: #181818;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid #dddbda;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #444444;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #0176d3;
+      border-bottom-color: #0176d3;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      border: 1px solid #dddbda;
+      border-radius: 4px;
+      min-height: 320px;
+    }
+    .folder-pane {
+      border-right: 1px solid #dddbda;
+      padding: 10px 8px;
+      background: #fafaf9;
+      font-size: 12px;
+    }
+    .folder-item {
+      padding: 6px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #181818;
+      margin-bottom: 2px;
+    }
+    .folder-item.active {
+      background: #eef4ff;
+      color: #0176d3;
+      font-weight: 600;
+    }
+    .list-pane {
+      padding: 10px 12px;
+      overflow-x: auto;
+    }
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .search-input {
+      height: 32px;
+      width: 220px;
+      padding: 0 10px;
+      border: 1px solid #c9c9c9;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    table.msg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.msg-table th {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid #dddbda;
+      color: #514f4d;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    table.msg-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid #ecebea;
+      vertical-align: top;
+    }
+    table.msg-table tr:hover td {
+      background: #f8f9fb;
+    }
+    .msg-link {
+      color: #0176d3;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-size: 12px;
+    }
+    .msg-link:hover {
+      text-decoration: underline;
+    }
+    .msg-sub {
+      color: #706e6b;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* Create An Email layout */
+    .stepper-bar {
+      display: flex;
+      gap: 24px;
+      padding: 10px 0 14px;
+      border-bottom: 1px solid #dddbda;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #444444;
+    }
+    .stepper-item.active {
+      color: #0176d3;
+      font-weight: 600;
+    }
+    .create-grid {
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 18px;
+    }
+    .form-panel {
+      border: 1px solid #dddbda;
+      border-radius: 4px;
+      padding: 14px 16px;
     }
     .field-group {
       margin-bottom: 12px;
@@ -133,24 +391,18 @@
       margin-bottom: 4px;
     }
     .field-group input,
+    .field-group select,
     .field-group textarea {
       width: 100%;
       border: 1px solid #c9c9c9;
       border-radius: 4px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-size: 13px;
       color: #181818;
       background: #ffffff;
-      outline: none;
-    }
-    .field-group input:focus,
-    .field-group textarea:focus {
-      border-color: #0176d3;
-      box-shadow: 0 0 0 1px #0176d3;
     }
     .field-group textarea {
-      min-height: 130px;
-      resize: vertical;
+      min-height: 95px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
     }
@@ -158,6 +410,12 @@
       margin-top: 4px;
       font-size: 11px;
       color: #706e6b;
+    }
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
     }
   </style>
 </head>
@@ -167,26 +425,131 @@
       <div class="icon-badge">✉</div>
       <h1>Activity Summary</h1>
     </div>
-    <select class="mode-select" aria-label="View Mode">
+    <select id="viewModeSelect" class="mode-select" aria-label="View Mode">
       <option value="summary" selected>Activity Summary</option>
     </select>
   </div>
 
-  <div class="meta-row">
-    <div class="meta-field">
-      <label for="activityName">Activity Name</label>
-      <input id="activityName" type="text" placeholder="Netcore Email" />
+  <!-- VIEW UTAMA: ACTIVITY SUMMARY -->
+  <div id="summaryView" class="summary-view">
+    <div class="meta-row">
+      <div class="meta-field">
+        <label for="activityName">Activity Name</label>
+        <input id="activityName" type="text" placeholder="Netcore Email" />
+      </div>
+      <div class="meta-field">
+        <label for="activityDescription">Description</label>
+        <input id="activityDescription" type="text" placeholder="Kirim email via Netcore" />
+      </div>
     </div>
-    <div class="meta-field">
-      <label for="activityDescription">Description</label>
-      <input id="activityDescription" type="text" placeholder="Kirim email via Netcore" />
+
+    <div class="section-block">
+      <div class="section-label"><span class="req">*</span>Message Definition</div>
+
+      <!-- Empty state ketika belum ada message -->
+      <div id="emptyMessageState" class="empty-state">
+        <svg class="compass-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 108C45 86 72 82 95 96C118 110 142 104 160 88" stroke="#c7e3ff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M36 62C46 50 58 48 68 58M114 48C124 38 138 38 148 48" stroke="#b8dcff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="70" r="38" fill="#e6f2ff" stroke="#7fb9f5" stroke-width="2.5"/>
+          <circle cx="90" cy="70" r="29" fill="#ffffff" stroke="#9ecbf8" stroke-width="1.5"/>
+          <polygon points="90,48 96,70 90,92 84,70" fill="#5aa6f0"/>
+          <circle cx="90" cy="70" r="4" fill="#2b7fd4"/>
+          <rect x="85" y="25" width="10" height="6" rx="2" fill="#9ecbf8"/>
+        </svg>
+        <h2 class="empty-title">Let's get started!</h2>
+        <p class="empty-subtitle">Select or create a message.</p>
+        <div class="cta-group">
+          <button type="button" id="btnOpenSelectMessage" class="btn-primary">Select Message</button>
+          <button type="button" id="btnOpenNewMessage" class="btn-primary">New Message</button>
+        </div>
+      </div>
+
+      <!-- Card jika sudah memilih atau membuat message -->
+      <div id="selectedMessageCard" class="selected-card" style="display: none;">
+        <div>
+          <div id="selectedMessageName" class="selected-title">-</div>
+          <div id="selectedMessageMeta" class="selected-meta"></div>
+        </div>
+        <div class="selected-actions">
+          <button type="button" id="btnChangeMessage" class="btn-secondary">Select Message</button>
+          <button type="button" id="btnEditNewMessage" class="btn-secondary">New Message</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="section-block">
-    <div class="section-grid">
-      <div class="section-label"><span class="req">*</span>Message Configuration</div>
-      <div class="card-box">
+  <!-- SUBVIEW 1: SELECT A MESSAGE (CONTENT BUILDER MESSAGES) -->
+  <div id="selectMessageView" class="subview">
+    <div class="subview-header">
+      <div class="subview-left">
+        <button type="button" id="backFromSelectBtn" class="back-btn" aria-label="Back">←</button>
+        <h2 class="subview-title">Select a Message</h2>
+      </div>
+      <div>
+        <span class="msg-sub">or </span>
+        <button type="button" id="switchToCreateLink" class="link-btn">Create a Message</button>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" id="tabLocal" class="tab-btn active">LOCAL</button>
+      <button type="button" id="tabShared" class="tab-btn">SHARED</button>
+    </div>
+
+    <div class="picker-grid">
+      <div class="folder-pane" id="folderList">
+        <div class="folder-item active" data-folder="All">Content Builder</div>
+        <div class="folder-item" data-folder="amp_testing_bima">amp_testing_bima</div>
+        <div class="folder-item" data-folder="auto2000">auto2000</div>
+        <div class="folder-item" data-folder="Netcore Templates">Netcore Templates</div>
+      </div>
+      <div class="list-pane">
+        <div class="toolbar-row">
+          <input type="text" id="messageSearchInput" class="search-input" placeholder="Search message..." />
+          <span class="msg-sub">Klik nama pesan untuk memilih</span>
+        </div>
+        <table class="msg-table">
+          <thead>
+            <tr>
+              <th>NAME</th>
+              <th>LOCATION</th>
+              <th>TYPE</th>
+              <th>CUSTOMER KEY</th>
+            </tr>
+          </thead>
+          <tbody id="messageTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBVIEW 2: CREATE AN EMAIL -->
+  <div id="createMessageView" class="subview">
+    <div class="subview-header">
+      <div class="subview-left">
+        <button type="button" id="backFromCreateBtn" class="back-btn" aria-label="Back">←</button>
+        <h2 class="subview-title">Create An Email</h2>
+      </div>
+      <button type="button" id="switchToSelectLink" class="link-btn">Select Existing Message</button>
+    </div>
+
+    <div class="stepper-bar">
+      <span class="stepper-item active">1. Define Properties</span>
+      <span class="stepper-item">2. Message &amp; Content</span>
+    </div>
+
+    <div class="create-grid">
+      <div class="form-panel">
+        <div class="field-group">
+          <label for="creationOptionSelect">Create Email</label>
+          <select id="creationOptionSelect">
+            <option value="Template">Template</option>
+            <option value="HTML" selected>HTML</option>
+            <option value="Text Only">Text Only</option>
+            <option value="Existing Email">Existing Email</option>
+          </select>
+        </div>
         <div class="field-group">
           <label for="fromEmail">From Email</label>
           <input id="fromEmail" type="email" placeholder="noreply@domainkamu.com" />
@@ -194,21 +557,33 @@
         <div class="field-group">
           <label for="subject">Subject</label>
           <input id="subject" type="text" placeholder="Halo {{firstName}}, ada info baru!" />
-          <div class="hint">Gunakan placeholder seperti <code>{{firstName}}</code> sesuai kebutuhan payload Netcore.</div>
+          <div class="hint">Gunakan placeholder seperti <code>{{firstName}}</code> sesuai payload Netcore.</div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-block">
-    <div class="section-grid">
-      <div class="section-label"><span class="req">*</span>Message Content</div>
-      <div class="card-box">
         <div class="field-group">
           <label for="htmlContent">HTML Content</label>
           <textarea id="htmlContent" placeholder="<p>Halo {{firstName}}</p>"></textarea>
         </div>
       </div>
+
+      <div class="form-panel">
+        <div class="field-group">
+          <label for="newEmailName"><span class="req">*</span>Name</label>
+          <input id="newEmailName" type="text" placeholder="Netcore Promo Email" />
+        </div>
+        <div class="field-group">
+          <label for="newEmailDescription">Description</label>
+          <textarea id="newEmailDescription" style="min-height: 70px;" placeholder="Deskripsi email"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="newEmailLocation"><span class="req">*</span>Location</label>
+          <input id="newEmailLocation" type="text" value="Content Builder" />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button type="button" id="cancelCreateEmailBtn" class="btn-secondary">Cancel</button>
+      <button type="button" id="saveCreateEmailBtn" class="btn-primary">Save Message</button>
     </div>
   </div>
 
