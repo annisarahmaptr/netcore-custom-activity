@@ -3,6 +3,7 @@
 
   var connection = new Postmonger.Session();
   var payload = {};
+  var hasInitialized = false;
 
   function getEl(id) {
     return document.getElementById(id);
@@ -40,14 +41,26 @@
     return map;
   }
 
+  function enableDoneButton() {
+    connection.trigger("updateButton", {
+      button: "next",
+      text: "done",
+      visible: true,
+      enabled: true
+    });
+  }
+
   function onReady() {
     connection.trigger("requestTokens");
     connection.trigger("requestEndpoints");
     connection.trigger("requestInteraction");
+    enableDoneButton();
   }
 
   function onInitActivity(data) {
-    if (data) {
+    hasInitialized = true;
+
+    if (data && typeof data === "object") {
       payload = data;
     }
 
@@ -70,13 +83,7 @@
     setInputValue("subject", argsMap.subject || "");
     setInputValue("htmlContent", argsMap.htmlContent || "");
 
-    // Aktifkan tombol Done di Journey Builder
-    connection.trigger("updateButton", {
-      button: "next",
-      text: "done",
-      visible: true,
-      enabled: true
-    });
+    enableDoneButton();
   }
 
   function onClickedNext() {
@@ -106,7 +113,25 @@
     connection.trigger("updateActivity", payload);
   }
 
+  function startActivity() {
+    connection.trigger("ready");
+    enableDoneButton();
+
+    // Fallback jika Journey Builder tidak mengirim initActivity pada activity baru
+    setTimeout(function () {
+      if (!hasInitialized) {
+        onInitActivity(payload);
+      }
+    }, 800);
+  }
+
   connection.on("ready", onReady);
   connection.on("initActivity", onInitActivity);
   connection.on("clickedNext", onClickedNext);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startActivity);
+  } else {
+    startActivity();
+  }
 })();
