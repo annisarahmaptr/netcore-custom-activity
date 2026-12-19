@@ -439,21 +439,25 @@
     payload.arguments = payload.arguments || {};
     payload.arguments.execute = payload.arguments.execute || {};
     payload.arguments.execute.inArguments = [
-      {
-        activityName: activityName,
-        activityDescription: activityDescription,
-        fromEmail: fromEmail,
-        subject: subject,
-        htmlContent: htmlContent,
-        messageSourceType: messageState.sourceType,
-        creationOption: creationOption,
-        messageId: messageState.messageId,
-        messageName: messageState.messageName,
-        customerKey: messageState.customerKey,
-        messageLocation: messageState.location,
-        messageType: messageState.type
-      }
-    ];
+    {
+    activityName: activityName,
+    activityDescription: activityDescription,
+    fromEmail: fromEmail,
+    subject: subject,
+    htmlContent: htmlContent,
+    messageSourceType: messageState.sourceType,
+    creationOption: creationOption,
+    messageId: messageState.messageId,
+    messageName: messageState.messageName,
+    customerKey: messageState.customerKey,
+    messageLocation: messageState.location,
+    messageType: messageState.type,
+    // Field tambahan untuk mapping Send Mail API V6
+    recipientEmail: "{{Event.APIEvent.email}}",
+    firstName: "{{Event.APIEvent.firstName}}",
+    tags: ["sfmc-journey", "netcore-poc"]
+   }
+   ];
 
     connection.trigger("updateActivity", payload);
   }
