@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/execute", "destination": "/api/execute" },
+    { "source": "/save", "destination": "/api/save" },
+    { "source": "/publish", "destination": "/api/publish" },
+    { "source": "/validate", "destination": "/api/validate" },
+    { "source": "/stop", "destination": "/api/stop" }
+  ]
+}
