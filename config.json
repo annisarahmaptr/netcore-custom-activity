@@ -9,7 +9,7 @@
   "lang": {
     "en-US": {
       "name": "Netcore Email",
-      "description": "Kirim email via Netcore dari Journey Builder"
+      "description": "Kirim email via Netcore (Template / HTML) dari Journey Builder"
     }
   },
   "arguments": {
@@ -58,8 +58,8 @@
   ],
   "userInterfaces": {
     "configModal": {
-      "height": 700,
-      "width": 860,
+      "height": 720,
+      "width": 900,
       "fullscreen": false
     }
   },
@@ -73,8 +73,8 @@
   },
   "edit": {
     "url": "https://netcore-custom-activit.vercel.app/index.html",
-    "height": 700,
-    "width": 860,
+    "height": 720,
+    "width": 900,
     "isRequired": true
   },
   "url": "https://netcore-custom-activit.vercel.app/index.html"
