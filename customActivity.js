@@ -81,8 +81,8 @@
     }
   }
 
-  function setErrorMessage(msg) {
-    var el = getEl("createErrorMsg");
+  function setErrorMessage(msg, targetId) {
+    var el = getEl(targetId || "createErrorMsg");
     if (!el) return;
     if (msg) {
       el.textContent = msg;
@@ -93,11 +93,18 @@
     }
   }
 
-  function syncSendModeFields() {
+  function syncSendModeFields(syncOptionSelect) {
     var modeEl = getEl("sendModeSelect");
-    var mode = modeEl ? modeEl.value : "html";
+    var optionEl = getEl("creationOptionSelect");
+    var mode = modeEl && modeEl.value === "template" ? "template" : "html";
     var tplGroup = getEl("templateIdGroup");
     var htmlGroup = getEl("htmlContentGroup");
+
+    messageState.sendMode = mode;
+
+    if (syncOptionSelect && optionEl && optionEl.value !== "Existing Email") {
+      optionEl.value = mode === "template" ? "Template" : "HTML";
+    }
 
     if (tplGroup) {
       tplGroup.style.display = mode === "template" ? "block" : "none";
@@ -122,8 +129,11 @@
       createView.classList.toggle("active", viewName === "create");
     }
     if (viewName === "create") {
-      syncSendModeFields();
-      setErrorMessage("");
+      syncSendModeFields(false);
+      setErrorMessage("", "createErrorMsg");
+    }
+    if (viewName === "summary") {
+      renderSelectedMessageCard();
     }
   }
 
@@ -143,8 +153,9 @@
 
     if (hasMessage && nameEl && metaEl) {
       nameEl.textContent = messageState.messageName;
-      var parts = [];
-      parts.push("Send Mode: " + (messageState.sendMode || "html"));
+      var parts = [
+        "Send Mode: " + (messageState.sendMode || "html")
+      ];
       var tplId = getInputValue("templateId");
       if (messageState.sendMode === "template" && tplId) {
         parts.push("Template ID: " + tplId);
@@ -221,7 +232,7 @@
         if (!chosen) return;
 
         messageState.sourceType = "selected";
-        messageState.sendMode = chosen.sendMode || "html";
+        messageState.sendMode = chosen.sendMode === "template" ? "template" : "html";
         messageState.creationOption = "Existing Email";
         messageState.messageId = chosen.id;
         messageState.messageName = chosen.name;
@@ -230,7 +241,10 @@
         messageState.type = chosen.type;
 
         setInputValue("sendModeSelect", messageState.sendMode);
+        setInputValue("creationOptionSelect", "Existing Email");
         setInputValue("templateId", chosen.templateId || "");
+        setInputValue("newEmailName", chosen.name);
+        setInputValue("newEmailLocation", chosen.location);
 
         if (!getInputValue("subject")) {
           setInputValue("subject", chosen.subject);
@@ -242,7 +256,8 @@
           setInputValue("htmlContent", chosen.htmlContent);
         }
 
-        syncSendModeFields();
+        syncSendModeFields(false);
+        setErrorMessage("", "summaryErrorMsg");
         renderSelectedMessageCard();
         showView("summary");
       });
@@ -261,18 +276,31 @@
     var saveCreate = getEl("saveCreateEmailBtn");
 
     var switchToCreate = getEl("switchToCreateLink");
-    var switchToSelect = getEl("switchToSelectLink");
+    var switchToSelectFromCreate = getEl("switchToSelectFromCreateLink");
 
     var tabLocal = getEl("tabLocal");
     var tabShared = getEl("tabShared");
     var searchInput = getEl("messageSearchInput");
     var sendModeSelect = getEl("sendModeSelect");
+    var creationOptionSelect = getEl("creationOptionSelect");
 
     if (sendModeSelect) {
       sendModeSelect.addEventListener("change", function () {
-        messageState.sendMode = sendModeSelect.value === "template" ? "template" : "html";
-        syncSendModeFields();
-        setErrorMessage("");
+        syncSendModeFields(true);
+        setErrorMessage("", "createErrorMsg");
+      });
+    }
+
+    if (creationOptionSelect) {
+      creationOptionSelect.addEventListener("change", function () {
+        var opt = creationOptionSelect.value;
+        if (opt === "Template") {
+          setInputValue("sendModeSelect", "template");
+          syncSendModeFields(false);
+        } else if (opt === "HTML" || opt === "Text Only") {
+          setInputValue("sendModeSelect", "html");
+          syncSendModeFields(false);
+        }
       });
     }
 
@@ -320,8 +348,8 @@
         showView("create");
       });
     }
-    if (switchToSelect) {
-      switchToSelect.addEventListener("click", function () {
+    if (switchToSelectFromCreate) {
+      switchToSelectFromCreate.addEventListener("click", function () {
         renderMessageTable();
         showView("select");
       });
@@ -368,12 +396,12 @@
         var templateId = getInputValue("templateId");
 
         if (sendMode === "template" && !templateId) {
-          setErrorMessage("Template ID wajib diisi saat Send Mode = Template.");
+          setErrorMessage("Template ID wajib diisi saat Send Mode = Template.", "createErrorMsg");
           return;
         }
 
         var optionEl = getEl("creationOptionSelect");
-        var creationOption = optionEl ? optionEl.value : "HTML";
+        var creationOption = optionEl ? optionEl.value : (sendMode === "template" ? "Template" : "HTML");
         var emailName =
           getInputValue("newEmailName") ||
           getInputValue("activityName") ||
@@ -384,7 +412,9 @@
         messageState.sourceType = "created";
         messageState.sendMode = sendMode;
         messageState.creationOption = creationOption;
-        messageState.messageId = "custom-" + Date.now();
+        messageState.messageId = messageState.messageId && messageState.sourceType === "created"
+          ? messageState.messageId
+          : "custom-" + Date.now();
         messageState.messageName = emailName;
         messageState.customerKey = "";
         messageState.location = locationVal;
@@ -397,7 +427,8 @@
           setInputValue("activityDescription", emailDesc);
         }
 
-        setErrorMessage("");
+        setErrorMessage("", "createErrorMsg");
+        setErrorMessage("", "summaryErrorMsg");
         renderSelectedMessageCard();
         showView("summary");
       });
@@ -458,7 +489,6 @@
     var nameVal = payload.name || argsMap.activityName || "Netcore Email";
     var descVal =
       payload.metaData.description || argsMap.activityDescription || "";
-
     var loadedMode = argsMap.sendMode === "template" ? "template" : "html";
 
     setInputValue("activityName", nameVal);
@@ -469,12 +499,12 @@
     setInputValue("subject", argsMap.subject || "");
     setInputValue("htmlContent", argsMap.htmlContent || "");
 
-    syncSendModeFields();
+    syncSendModeFields(false);
 
     if (argsMap.messageName) {
       messageState.sourceType = argsMap.messageSourceType || "selected";
       messageState.sendMode = loadedMode;
-      messageState.creationOption = argsMap.creationOption || "HTML";
+      messageState.creationOption = argsMap.creationOption || (loadedMode === "template" ? "Template" : "HTML");
       messageState.messageId = argsMap.messageId || "";
       messageState.messageName = argsMap.messageName;
       messageState.customerKey = argsMap.customerKey || "";
@@ -492,6 +522,20 @@
     enableDoneButton();
   }
 
+  function onRequestedInteraction(interaction) {
+    if (interaction && Array.isArray(interaction.activities) && !hasInitialized) {
+      var activityId = payload && payload.id;
+      var matched = activityId
+        ? interaction.activities.find(function (act) {
+            return act.id === activityId || act.key === activityId;
+          })
+        : null;
+      if (matched) {
+        onInitActivity(matched);
+      }
+    }
+  }
+
   function onClickedNext() {
     var activityName = getInputValue("activityName") || "Netcore Email";
     var activityDescription = getInputValue("activityDescription");
@@ -499,17 +543,26 @@
     var subject = getInputValue("subject");
     var modeEl = getEl("sendModeSelect");
     var sendMode =
-      (modeEl && modeEl.value === "template") || messageState.sendMode === "template"
-        ? "template"
-        : "html";
+      modeEl && (modeEl.value === "template" || modeEl.value === "html")
+        ? modeEl.value
+        : (messageState.sendMode === "template" ? "template" : "html");
     var templateId = getInputValue("templateId");
     var htmlContent = sendMode === "html" ? getInputValue("htmlContent") : "";
     var optionEl = getEl("creationOptionSelect");
     var creationOption =
-      messageState.creationOption || (optionEl ? optionEl.value : "HTML");
+      (optionEl && optionEl.value) ||
+      messageState.creationOption ||
+      (sendMode === "template" ? "Template" : "HTML");
+
+    if (!messageState.messageName) {
+      setErrorMessage("Pilih atau buat Message terlebih dahulu sebelum menyimpan activity.", "summaryErrorMsg");
+      showView("summary");
+      enableDoneButton();
+      return;
+    }
 
     if (sendMode === "template" && !templateId) {
-      setErrorMessage("Template ID wajib diisi sebelum menyimpan activity.");
+      setErrorMessage("Template ID wajib diisi saat Send Mode = Template.", "createErrorMsg");
       showView("create");
       enableDoneButton();
       return;
@@ -522,7 +575,14 @@
 
     payload.arguments = payload.arguments || {};
     payload.arguments.execute = payload.arguments.execute || {};
-    payload.arguments.execute.inArguments = [
+
+    var existingInArgs = Array.isArray(payload.arguments.execute.inArguments)
+      ? payload.arguments.execute.inArguments.filter(function (item) {
+          return item && typeof item === "object" && !item.activityName && !item.sendMode;
+        })
+      : [];
+
+    payload.arguments.execute.inArguments = existingInArgs.concat([
       {
         activityName: activityName,
         activityDescription: activityDescription,
@@ -538,18 +598,19 @@
         customerKey: messageState.customerKey,
         messageLocation: messageState.location,
         messageType: messageState.type,
+        contactKey: "{{Contact.Key}}",
         recipientEmail: "{{Event.APIEvent.email}}",
         firstName: "{{Event.APIEvent.firstName}}",
-        tags: ["sfmc-journey", "netcore-poc"]
+        tags: ["sfmc-journey", "netcore-custom-activity"]
       }
-    ];
+    ]);
 
     connection.trigger("updateActivity", payload);
   }
 
   function startActivity() {
     bindUiEvents();
-    syncSendModeFields();
+    syncSendModeFields(false);
     renderSelectedMessageCard();
     showView("summary");
 
@@ -565,6 +626,7 @@
 
   connection.on("ready", onReady);
   connection.on("initActivity", onInitActivity);
+  connection.on("requestedInteraction", onRequestedInteraction);
   connection.on("clickedNext", onClickedNext);
 
   if (document.readyState === "loading") {

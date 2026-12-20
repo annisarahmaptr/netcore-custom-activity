@@ -16,7 +16,7 @@
     "execute": {
       "inArguments": [],
       "outArguments": [],
-      "url": "https://netcore-custom-activit.vercel.app/execute",
+      "url": "https://netcore-custom-activit.vercel.app/api/execute",
       "verb": "POST",
       "body": "",
       "header": "",
@@ -30,22 +30,22 @@
   },
   "configurationArguments": {
     "save": {
-      "url": "https://netcore-custom-activit.vercel.app/save",
+      "url": "https://netcore-custom-activit.vercel.app/api/save",
       "verb": "POST",
       "useJwt": false
     },
     "publish": {
-      "url": "https://netcore-custom-activit.vercel.app/publish",
+      "url": "https://netcore-custom-activit.vercel.app/api/publish",
       "verb": "POST",
       "useJwt": false
     },
     "validate": {
-      "url": "https://netcore-custom-activit.vercel.app/validate",
+      "url": "https://netcore-custom-activit.vercel.app/api/validate",
       "verb": "POST",
       "useJwt": false
     },
     "stop": {
-      "url": "https://netcore-custom-activit.vercel.app/stop",
+      "url": "https://netcore-custom-activit.vercel.app/api/stop",
       "verb": "POST",
       "useJwt": false
     }

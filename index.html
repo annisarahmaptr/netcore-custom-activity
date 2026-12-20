@@ -485,6 +485,8 @@
           <button type="button" id="btnEditNewMessage" class="btn-secondary">New Message</button>
         </div>
       </div>
+
+      <div id="summaryErrorMsg" class="error-msg"></div>
     </div>
   </div>
 
@@ -540,7 +542,7 @@
         <button type="button" id="backFromCreateBtn" class="back-btn" aria-label="Back">←</button>
         <h2 class="subview-title">Create An Email</h2>
       </div>
-      <button type="button" id="switchToSelectLink" class="link-btn">Select Existing Message</button>
+      <button type="button" id="switchToSelectFromCreateLink" class="link-btn">Select Existing Message</button>
     </div>
 
     <div class="stepper-bar">
@@ -559,10 +561,10 @@
         </div>
 
         <div class="field-group">
-          <label for="creationOptionSelect">Create Email</label>
+          <label for="creationOptionSelect">Email Type</label>
           <select id="creationOptionSelect">
-            <option value="Template">Template</option>
             <option value="HTML" selected>HTML</option>
+            <option value="Template">Template</option>
             <option value="Text Only">Text Only</option>
             <option value="Existing Email">Existing Email</option>
           </select>
