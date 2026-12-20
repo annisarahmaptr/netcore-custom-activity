@@ -14,6 +14,8 @@
       type: "HTML Email",
       customerKey: "13511281-a689-4d...",
       scope: "LOCAL",
+      sendMode: "html",
+      templateId: "",
       subject: "Produk terbaru untuk {{firstName}}",
       fromEmail: "noreply@domainkamu.com",
       htmlContent: "<p>Halo {{firstName}}, cek produk terbaru kami.</p>"
@@ -26,9 +28,11 @@
       type: "Template-Based Email",
       customerKey: "bdfad596-0877-41...",
       scope: "LOCAL",
+      sendMode: "template",
+      templateId: "tpl_auto2000_signup",
       subject: "Daftar di Auto2000 Digiroom sekarang",
       fromEmail: "info@auto2000.example.com",
-      htmlContent: "<p>Halo {{firstName}}, yuk daftar sekarang.</p>"
+      htmlContent: ""
     },
     {
       id: "msg-3",
@@ -38,6 +42,8 @@
       type: "HTML Email",
       customerKey: "nc-welcome-001",
       scope: "SHARED",
+      sendMode: "html",
+      templateId: "",
       subject: "Selamat datang, {{firstName}}!",
       fromEmail: "hello@netcore-mail.example.com",
       htmlContent: "<p>Selamat datang {{firstName}}!</p>"
@@ -46,6 +52,7 @@
 
   var messageState = {
     sourceType: "", // "selected" | "created"
+    sendMode: "html", // "html" | "template"
     creationOption: "HTML",
     messageId: "",
     messageName: "",
@@ -74,6 +81,32 @@
     }
   }
 
+  function setErrorMessage(msg) {
+    var el = getEl("createErrorMsg");
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.add("visible");
+    } else {
+      el.textContent = "";
+      el.classList.remove("visible");
+    }
+  }
+
+  function syncSendModeFields() {
+    var modeEl = getEl("sendModeSelect");
+    var mode = modeEl ? modeEl.value : "html";
+    var tplGroup = getEl("templateIdGroup");
+    var htmlGroup = getEl("htmlContentGroup");
+
+    if (tplGroup) {
+      tplGroup.style.display = mode === "template" ? "block" : "none";
+    }
+    if (htmlGroup) {
+      htmlGroup.style.display = mode === "template" ? "none" : "block";
+    }
+  }
+
   function showView(viewName) {
     var summaryView = getEl("summaryView");
     var selectView = getEl("selectMessageView");
@@ -87,6 +120,10 @@
     }
     if (createView) {
       createView.classList.toggle("active", viewName === "create");
+    }
+    if (viewName === "create") {
+      syncSendModeFields();
+      setErrorMessage("");
     }
   }
 
@@ -107,11 +144,13 @@
     if (hasMessage && nameEl && metaEl) {
       nameEl.textContent = messageState.messageName;
       var parts = [];
-      if (messageState.sourceType) {
-        parts.push("Mode: " + messageState.sourceType);
+      parts.push("Send Mode: " + (messageState.sendMode || "html"));
+      var tplId = getInputValue("templateId");
+      if (messageState.sendMode === "template" && tplId) {
+        parts.push("Template ID: " + tplId);
       }
-      if (messageState.creationOption) {
-        parts.push("Option: " + messageState.creationOption);
+      if (messageState.sourceType) {
+        parts.push("Source: " + messageState.sourceType);
       }
       if (messageState.location) {
         parts.push("Location: " + messageState.location);
@@ -182,6 +221,7 @@
         if (!chosen) return;
 
         messageState.sourceType = "selected";
+        messageState.sendMode = chosen.sendMode || "html";
         messageState.creationOption = "Existing Email";
         messageState.messageId = chosen.id;
         messageState.messageName = chosen.name;
@@ -189,16 +229,20 @@
         messageState.location = chosen.location;
         messageState.type = chosen.type;
 
+        setInputValue("sendModeSelect", messageState.sendMode);
+        setInputValue("templateId", chosen.templateId || "");
+
         if (!getInputValue("subject")) {
           setInputValue("subject", chosen.subject);
         }
         if (!getInputValue("fromEmail")) {
           setInputValue("fromEmail", chosen.fromEmail);
         }
-        if (!getInputValue("htmlContent")) {
+        if (messageState.sendMode === "html" && !getInputValue("htmlContent")) {
           setInputValue("htmlContent", chosen.htmlContent);
         }
 
+        syncSendModeFields();
         renderSelectedMessageCard();
         showView("summary");
       });
@@ -222,6 +266,15 @@
     var tabLocal = getEl("tabLocal");
     var tabShared = getEl("tabShared");
     var searchInput = getEl("messageSearchInput");
+    var sendModeSelect = getEl("sendModeSelect");
+
+    if (sendModeSelect) {
+      sendModeSelect.addEventListener("change", function () {
+        messageState.sendMode = sendModeSelect.value === "template" ? "template" : "html";
+        syncSendModeFields();
+        setErrorMessage("");
+      });
+    }
 
     if (btnSelect) {
       btnSelect.addEventListener("click", function () {
@@ -310,6 +363,15 @@
 
     if (saveCreate) {
       saveCreate.addEventListener("click", function () {
+        var modeEl = getEl("sendModeSelect");
+        var sendMode = modeEl && modeEl.value === "template" ? "template" : "html";
+        var templateId = getInputValue("templateId");
+
+        if (sendMode === "template" && !templateId) {
+          setErrorMessage("Template ID wajib diisi saat Send Mode = Template.");
+          return;
+        }
+
         var optionEl = getEl("creationOptionSelect");
         var creationOption = optionEl ? optionEl.value : "HTML";
         var emailName =
@@ -320,6 +382,7 @@
         var locationVal = getInputValue("newEmailLocation") || "Content Builder";
 
         messageState.sourceType = "created";
+        messageState.sendMode = sendMode;
         messageState.creationOption = creationOption;
         messageState.messageId = "custom-" + Date.now();
         messageState.messageName = emailName;
@@ -334,6 +397,7 @@
           setInputValue("activityDescription", emailDesc);
         }
 
+        setErrorMessage("");
         renderSelectedMessageCard();
         showView("summary");
       });
@@ -395,14 +459,21 @@
     var descVal =
       payload.metaData.description || argsMap.activityDescription || "";
 
+    var loadedMode = argsMap.sendMode === "template" ? "template" : "html";
+
     setInputValue("activityName", nameVal);
     setInputValue("activityDescription", descVal);
+    setInputValue("sendModeSelect", loadedMode);
+    setInputValue("templateId", argsMap.templateId || "");
     setInputValue("fromEmail", argsMap.fromEmail || "");
     setInputValue("subject", argsMap.subject || "");
     setInputValue("htmlContent", argsMap.htmlContent || "");
 
+    syncSendModeFields();
+
     if (argsMap.messageName) {
       messageState.sourceType = argsMap.messageSourceType || "selected";
+      messageState.sendMode = loadedMode;
       messageState.creationOption = argsMap.creationOption || "HTML";
       messageState.messageId = argsMap.messageId || "";
       messageState.messageName = argsMap.messageName;
@@ -426,10 +497,23 @@
     var activityDescription = getInputValue("activityDescription");
     var fromEmail = getInputValue("fromEmail");
     var subject = getInputValue("subject");
-    var htmlContent = getInputValue("htmlContent");
+    var modeEl = getEl("sendModeSelect");
+    var sendMode =
+      (modeEl && modeEl.value === "template") || messageState.sendMode === "template"
+        ? "template"
+        : "html";
+    var templateId = getInputValue("templateId");
+    var htmlContent = sendMode === "html" ? getInputValue("htmlContent") : "";
     var optionEl = getEl("creationOptionSelect");
     var creationOption =
       messageState.creationOption || (optionEl ? optionEl.value : "HTML");
+
+    if (sendMode === "template" && !templateId) {
+      setErrorMessage("Template ID wajib diisi sebelum menyimpan activity.");
+      showView("create");
+      enableDoneButton();
+      return;
+    }
 
     payload.name = activityName;
     payload.metaData = payload.metaData || {};
@@ -439,31 +523,33 @@
     payload.arguments = payload.arguments || {};
     payload.arguments.execute = payload.arguments.execute || {};
     payload.arguments.execute.inArguments = [
-    {
-    activityName: activityName,
-    activityDescription: activityDescription,
-    fromEmail: fromEmail,
-    subject: subject,
-    htmlContent: htmlContent,
-    messageSourceType: messageState.sourceType,
-    creationOption: creationOption,
-    messageId: messageState.messageId,
-    messageName: messageState.messageName,
-    customerKey: messageState.customerKey,
-    messageLocation: messageState.location,
-    messageType: messageState.type,
-    // Field tambahan untuk mapping Send Mail API V6
-    recipientEmail: "{{Event.APIEvent.email}}",
-    firstName: "{{Event.APIEvent.firstName}}",
-    tags: ["sfmc-journey", "netcore-poc"]
-   }
-   ];
+      {
+        activityName: activityName,
+        activityDescription: activityDescription,
+        sendMode: sendMode,
+        templateId: templateId,
+        fromEmail: fromEmail,
+        subject: subject,
+        htmlContent: htmlContent,
+        messageSourceType: messageState.sourceType,
+        creationOption: creationOption,
+        messageId: messageState.messageId,
+        messageName: messageState.messageName,
+        customerKey: messageState.customerKey,
+        messageLocation: messageState.location,
+        messageType: messageState.type,
+        recipientEmail: "{{Event.APIEvent.email}}",
+        firstName: "{{Event.APIEvent.firstName}}",
+        tags: ["sfmc-journey", "netcore-poc"]
+      }
+    ];
 
     connection.trigger("updateActivity", payload);
   }
 
   function startActivity() {
     bindUiEvents();
+    syncSendModeFields();
     renderSelectedMessageCard();
     showView("summary");
 

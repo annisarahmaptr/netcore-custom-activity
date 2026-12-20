@@ -1,4 +1,3 @@
-// api/execute.js
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -13,10 +12,26 @@ module.exports = async (req, res) => {
     // Gabungkan semua objek di inArguments jadi 1 map
     const args = Object.assign({}, ...inArgsArray);
 
+    const sendMode = args.sendMode === "template" ? "template" : "html";
+    const templateId = String(args.templateId || "").trim();
+
+    if (sendMode === "template" && !templateId) {
+      return res.status(400).json({
+        error: "templateId is required when sendMode is 'template'"
+      });
+    }
+
     const recipientEmail = args.recipientEmail || body.keyValue || "";
     const fromEmail = args.fromEmail || process.env.NETCORE_DEFAULT_FROM || "";
     const subject = args.subject || args.activityName || "Journey Notification";
     const htmlContent = args.htmlContent || "<p>Hello</p>";
+
+    const attributes = {
+      firstName: args.firstName || "",
+      contactKey: body.keyValue || "",
+      journeyId: body.journeyId || "",
+      activityId: body.activityId || ""
+    };
 
     // Payload sesuai struktur Send Mail API V6
     const netcorePayload = {
@@ -24,23 +39,13 @@ module.exports = async (req, res) => {
         {
           to: [{ email: recipientEmail }],
           subject: subject,
-          attributes: {
-            firstName: args.firstName || "",
-            contactKey: body.keyValue || "",
-            journeyId: body.journeyId || "",
-            activityId: body.activityId || ""
-          }
+          attributes: attributes,
+          ...(sendMode === "template" ? { dynamic_template_data: attributes } : {})
         }
       ],
       from: {
         email: fromEmail
       },
-      content: [
-        {
-          type: "text/html",
-          value: htmlContent
-        }
-      ],
       tracking_settings: {
         subscription_tracking: {
           enable: true
@@ -49,11 +54,23 @@ module.exports = async (req, res) => {
       tags: Array.isArray(args.tags) ? args.tags : ["sfmc-journey"]
     };
 
+    if (sendMode === "template") {
+      netcorePayload.template_id = templateId;
+    } else {
+      netcorePayload.content = [
+        {
+          type: "text/html",
+          value: htmlContent
+        }
+      ];
+    }
+
     // Mode aman sebelum API key & CPAAS panel Netcore aktif
     if (process.env.NETCORE_DRY_RUN === "true") {
       console.log("[DRY_RUN] Netcore Send Mail V6 payload:", JSON.stringify(netcorePayload));
       return res.status(200).json({
         dryRun: true,
+        sendMode: sendMode,
         status: "queued_locally",
         payloadPreview: netcorePayload
       });
@@ -87,6 +104,7 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({
       sent: true,
+      sendMode: sendMode,
       netcoreResponse: data
     });
   } catch (err) {
