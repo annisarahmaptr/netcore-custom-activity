@@ -213,6 +213,11 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: "Empty or invalid webhook payload" });
     }
 
+    console.log(
+      "[NETCORE_WEBHOOK] incoming transIds:",
+      events.map((e) => e?.TRANSID ?? e?.transId ?? "")
+    );
+
     const now = Date.now();
     const processed = [];
     const rowsToUpsert = [];
@@ -242,7 +247,9 @@ module.exports = async (req, res) => {
 
     let sfmcResult = { upserted: 0, skipped: true };
     if (process.env.SFMC_REPORTING_DRY_RUN === "true") {
-      console.log("[SFMC_DRY_RUN] Rows:", JSON.stringify(rowsToUpsert));
+      if (rowsToUpsert.length > 0) {
+        console.log("[SFMC_DRY_RUN] Rows:", JSON.stringify(rowsToUpsert));
+      }
       sfmcResult = { upserted: 0, skipped: true, dryRun: true };
     } else if (rowsToUpsert.length > 0) {
       sfmcResult = await upsertSfmcDataExtension(rowsToUpsert);
