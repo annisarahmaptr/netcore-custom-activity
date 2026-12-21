@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activity Summary — Netcore Email</title>
+  <title>Netcore Email</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -13,7 +13,6 @@
       --muted: #64748b;
       --brand: #0176d3;
       --brand-hover: #014486;
-      --teal: #00a19a;
       --danger: #ba0517;
     }
 
@@ -21,7 +20,7 @@
 
     body {
       margin: 0;
-      padding: 20px 24px 28px;
+      padding: 14px 16px 22px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text);
       background: var(--bg);
@@ -31,7 +30,7 @@
     @keyframes slideInLeft {
       from {
         opacity: 0;
-        transform: translateX(-18px);
+        transform: translateX(-24px);
       }
       to {
         opacity: 1;
@@ -40,251 +39,163 @@
     }
 
     .slide-in {
-      animation: slideInLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: slideInLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .top-bar {
+    .compact-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-    .title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .icon-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #00a19a, #0176d3);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .top-bar h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-    .top-right {
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
     .mode-pill {
       font-size: 11px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #eef6ff;
       color: var(--brand);
       border: 1px solid #cce3ff;
-      white-space: nowrap;
-    }
-    .mode-select {
-      height: 32px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
     }
 
     .meta-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      padding: 18px 0 16px;
+      gap: 14px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .meta-field label {
       display: block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .meta-field input {
       width: 100%;
       border: none;
       border-bottom: 1.5px solid #cbd5e1;
-      padding: 7px 2px;
-      font-size: 14px;
+      padding: 5px 2px;
+      font-size: 13px;
       color: var(--text);
       background: transparent;
       outline: none;
-      transition: border-color 0.15s ease;
     }
-    .meta-field input:focus {
-      border-bottom-color: var(--brand);
-    }
+    .meta-field input:focus { border-bottom-color: var(--brand); }
 
-    .section-block {
-      padding: 18px 0;
-    }
+    .section-block { padding-top: 14px; }
     .section-label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .req {
-      color: var(--danger);
-      margin-right: 4px;
-      font-weight: 700;
-    }
+    .req { color: var(--danger); margin-right: 3px; font-weight: 700; }
 
     .empty-state {
       text-align: center;
-      padding: 24px 20px 28px;
+      padding: 20px 14px 22px;
       border: 1px dashed #cbd5e1;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--surface);
     }
     .compass-svg {
-      width: 132px;
-      height: 108px;
-      margin: 0 auto 10px;
+      width: 108px;
+      height: 88px;
+      margin: 0 auto 8px;
       display: block;
     }
     .empty-title {
-      margin: 0 0 6px;
-      font-size: 19px;
+      margin: 0 0 4px;
+      font-size: 17px;
       font-weight: 600;
-      color: var(--text);
     }
     .empty-subtitle {
-      margin: 0 0 18px;
-      font-size: 13px;
+      margin: 0 0 14px;
+      font-size: 12px;
       color: var(--muted);
     }
-    .cta-group {
-      display: inline-flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .cta-group { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
     .btn-primary {
       background: var(--brand);
       color: #ffffff;
       border: 1px solid var(--brand);
       border-radius: 6px;
-      padding: 9px 18px;
-      font-size: 13px;
+      padding: 8px 14px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-    .btn-primary:hover {
-      background: var(--brand-hover);
-      border-color: var(--brand-hover);
-    }
+    .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
     .btn-secondary {
       background: var(--bg);
       color: var(--brand);
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      padding: 9px 16px;
-      font-size: 13px;
+      padding: 8px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-    .btn-secondary:hover {
-      background: #f1f5f9;
-    }
+    .btn-secondary:hover { background: #f1f5f9; }
 
     .selected-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
+      border-radius: 8px;
+      padding: 12px 14px;
       background: var(--surface);
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
+      flex-direction: column;
+      gap: 10px;
     }
-    .selected-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--brand);
-      margin-bottom: 4px;
-    }
-    .selected-meta {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .selected-actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .selected-title { font-size: 14px; font-weight: 600; color: var(--brand); }
+    .selected-meta { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .selected-actions { display: flex; gap: 8px; }
 
-    .subview { display: none; padding-top: 16px; }
+    .subview { display: none; }
     .subview.active { display: block; }
     .summary-view.hidden { display: none; }
 
     .subview-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .subview-left { display: flex; align-items: center; gap: 10px; }
     .back-btn {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
-      color: var(--text);
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
       cursor: pointer;
     }
-    .back-btn:hover { background: #f1f5f9; }
-    .subview-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text);
-    }
+    .subview-title { margin: 0; font-size: 16px; font-weight: 600; }
 
-    .create-grid {
-      display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 16px;
-    }
     .form-panel {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
       background: var(--bg);
     }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field-group { margin-bottom: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-group { margin-bottom: 10px; }
     .field-group:last-child { margin-bottom: 0; }
     .field-group label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: #334155;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .field-group input,
     .field-group select,
@@ -292,36 +203,23 @@
       width: 100%;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 13px;
+      padding: 7px 9px;
+      font-size: 12px;
       color: var(--text);
       background: var(--bg);
       outline: none;
     }
-    .field-group input:focus,
-    .field-group select:focus,
-    .field-group textarea:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.12);
-    }
     .field-group textarea {
-      min-height: 96px;
+      min-height: 82px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
     }
 
-    .checks-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 12px;
-      margin-top: 6px;
-    }
+    .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .check-item {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: #334155;
+      gap: 6px;
+      font-size: 11px;
       padding: 6px 8px;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
@@ -331,42 +229,28 @@
 
     .sto-fields {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 8px;
+      padding: 8px 10px;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border-radius: 6px;
       background: var(--surface);
     }
     .sto-fields.active { display: block; }
 
-    .hint { margin-top: 4px; font-size: 11px; color: var(--muted); }
-    .error-msg { margin-top: 10px; font-size: 12px; color: var(--danger); display: none; }
+    .hint { margin-top: 3px; font-size: 10px; color: var(--muted); }
+    .error-msg { margin-top: 8px; font-size: 12px; color: var(--danger); display: none; }
     .error-msg.visible { display: block; }
-    .footer-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .footer-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
-    @media (max-width: 760px) {
-      .meta-row, .create-grid, .row-2 { grid-template-columns: 1fr; }
-      .selected-card { flex-direction: column; }
+    @media (max-width: 520px) {
+      .meta-row, .row-2, .checks-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="title-group">
-      <div class="icon-badge">✉</div>
-      <h1>Activity Summary</h1>
-    </div>
-    <div class="top-right">
-      <span id="activeModeBadge" class="mode-pill">Netcore v6</span>
-      <select id="viewModeSelect" class="mode-select" aria-label="View Mode">
-        <option value="summary" selected>Activity Summary</option>
-      </select>
-    </div>
+  <div class="compact-bar">
+    <span id="activeModeBadge" class="mode-pill">Netcore v6</span>
+    <span style="font-size: 11px; color: var(--muted);">Journey Builder</span>
   </div>
 
   <div id="summaryView" class="summary-view slide-in">
@@ -386,13 +270,10 @@
 
       <div id="emptyMessageState" class="empty-state">
         <svg class="compass-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M22 108C45 86 72 82 95 96C118 110 142 104 160 88" stroke="#c7e3ff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M36 62C46 50 58 48 68 58M114 48C124 38 138 38 148 48" stroke="#b8dcff" stroke-width="2" stroke-linecap="round"/>
           <circle cx="90" cy="70" r="38" fill="#e6f2ff" stroke="#7fb9f5" stroke-width="2.5"/>
           <circle cx="90" cy="70" r="29" fill="#ffffff" stroke="#9ecbf8" stroke-width="1.5"/>
           <polygon points="90,48 96,70 90,92 84,70" fill="#5aa6f0"/>
           <circle cx="90" cy="70" r="4" fill="#2b7fd4"/>
-          <rect x="85" y="25" width="10" height="6" rx="2" fill="#9ecbf8"/>
         </svg>
         <h2 class="empty-title">Let's get started!</h2>
         <p class="empty-subtitle">Pilih tipe pengiriman Netcore.</p>
@@ -419,125 +300,120 @@
 
   <div id="createMessageView" class="subview">
     <div class="subview-header">
-      <div class="subview-left">
-        <button type="button" id="backFromCreateBtn" class="back-btn" aria-label="Back">←</button>
-        <h2 id="createViewTitle" class="subview-title">Configure Template</h2>
-      </div>
+      <button type="button" id="backFromCreateBtn" class="back-btn" aria-label="Back">←</button>
+      <h2 id="createViewTitle" class="subview-title">Configure Template</h2>
     </div>
 
-    <div class="create-grid">
-      <div class="form-panel">
-        <div class="field-group">
-          <label for="sendModeSelect">Send Mode</label>
-          <select id="sendModeSelect">
-            <option value="template" selected>Template (Netcore Template ID)</option>
-            <option value="html">HTML (Inline Content Only)</option>
-          </select>
-        </div>
-
-        <div id="templateFieldsGroup">
-          <div class="row-2">
-            <div class="field-group">
-              <label for="templateId"><span class="req">*</span>Template ID (integer)</label>
-              <input id="templateId" type="number" min="1" step="1" placeholder="1024" />
-            </div>
-            <div class="field-group">
-              <label for="templateVersion">Template Version</label>
-              <input id="templateVersion" type="number" min="1" step="1" value="1" />
-            </div>
-          </div>
-        </div>
-
-        <div id="htmlContentGroup">
-          <div class="field-group">
-            <label for="htmlContent" id="htmlContentLabel"><span class="req">*</span>HTML Content (<code>content[0].value</code>)</label>
-            <textarea id="htmlContent" placeholder="<h1>Thank you, [%NAME%]</h1>"></textarea>
-            <div class="hint">Gunakan placeholder seperti <code>[%NAME%]</code>. Saat mode Template, isi HTML fallback jika diperlukan Netcore.</div>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field-group">
-            <label for="fromEmail"><span class="req">*</span>From Email</label>
-            <input id="fromEmail" type="email" placeholder="admin@netcorecloud.com" />
-          </div>
-          <div class="field-group">
-            <label for="fromName">From Name</label>
-            <input id="fromName" type="text" placeholder="Netcore Cloud" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field-group">
-            <label for="replyToEmail">Reply-To Email</label>
-            <input id="replyToEmail" type="email" placeholder="user@example.com" />
-          </div>
-          <div class="field-group">
-            <label for="replyToName">Reply-To Name</label>
-            <input id="replyToName" type="text" placeholder="Support" />
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label for="subject"><span class="req">*</span>Subject</label>
-          <input id="subject" type="text" placeholder="Test subject line" />
-        </div>
-
-        <div class="row-2">
-          <div class="field-group">
-            <label for="priorityFlag">Priority Flag</label>
-            <select id="priorityFlag">
-              <option value="1">1 (High)</option>
-              <option value="2" selected>2 (Normal)</option>
-              <option value="3">3 (Low)</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="sendAt">Send At (Unix epoch, opsional)</label>
-            <input id="sendAt" type="number" min="0" step="1" placeholder="1700743800" />
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label>Tracking &amp; Mail Settings</label>
-          <div class="checks-grid">
-            <label class="check-item"><input id="trackClick" type="checkbox" checked /> Click Tracking</label>
-            <label class="check-item"><input id="trackOpen" type="checkbox" checked /> Open Tracking</label>
-            <label class="check-item"><input id="trackSub" type="checkbox" checked /> Subscription Tracking</label>
-            <label class="check-item"><input id="mailHepf" type="checkbox" checked /> HEPF</label>
-            <label class="check-item"><input id="mailSto" type="checkbox" /> STO (Send Time Opt)</label>
-          </div>
-          <div id="stoFields" class="sto-fields">
-            <div class="row-2">
-              <div class="field-group">
-                <label for="stoEndTime">STO End Time (Unix epoch)</label>
-                <input id="stoEndTime" type="number" min="0" step="1" placeholder="1697650200" />
-              </div>
-              <div class="field-group">
-                <label for="stoCustomTime">STO Custom Time (Unix epoch)</label>
-                <input id="stoCustomTime" type="number" min="0" step="1" placeholder="1697650200" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="createErrorMsg" class="error-msg"></div>
+    <div class="form-panel">
+      <div class="field-group">
+        <label for="sendModeSelect">Send Mode</label>
+        <select id="sendModeSelect">
+          <option value="template" selected>Template (Netcore Template ID)</option>
+          <option value="html">HTML (Inline Content Only)</option>
+        </select>
       </div>
 
-      <div class="form-panel">
+      <div id="templateFieldsGroup">
+        <div class="row-2">
+          <div class="field-group">
+            <label for="templateId"><span class="req">*</span>Template ID</label>
+            <input id="templateId" type="number" min="1" step="1" placeholder="1024" />
+          </div>
+          <div class="field-group">
+            <label for="templateVersion">Version</label>
+            <input id="templateVersion" type="number" min="1" step="1" value="1" />
+          </div>
+        </div>
+      </div>
+
+      <div id="htmlContentGroup">
         <div class="field-group">
-          <label for="newEmailName"><span class="req">*</span>Message Name</label>
-          <input id="newEmailName" type="text" placeholder="Netcore Order Template" />
+          <label for="htmlContent" id="htmlContentLabel"><span class="req">*</span>HTML Content</label>
+          <textarea id="htmlContent" placeholder="<h1>Thank you, [%NAME%]</h1>"></textarea>
+          <div class="hint">Placeholder seperti <code>[%NAME%]</code>. Saat Template, isi fallback bila perlu.</div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field-group">
+          <label for="fromEmail"><span class="req">*</span>From Email</label>
+          <input id="fromEmail" type="email" placeholder="admin@netcorecloud.com" />
         </div>
         <div class="field-group">
-          <label for="tagsInput">Tags (pisahkan koma)</label>
-          <input id="tagsInput" type="text" placeholder="Order, VIP" />
-          <div class="hint">Dikirim ke payload <code>tags</code> Netcore.</div>
+          <label for="fromName">From Name</label>
+          <input id="fromName" type="text" placeholder="Netcore Cloud" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field-group">
+          <label for="replyToEmail">Reply-To Email</label>
+          <input id="replyToEmail" type="email" placeholder="user@example.com" />
         </div>
         <div class="field-group">
-          <label for="newEmailDescription">Description</label>
-          <textarea id="newEmailDescription" style="min-height: 85px;" placeholder="Deskripsi email"></textarea>
+          <label for="replyToName">Reply-To Name</label>
+          <input id="replyToName" type="text" placeholder="Support" />
         </div>
+      </div>
+
+      <div class="field-group">
+        <label for="subject"><span class="req">*</span>Subject</label>
+        <input id="subject" type="text" placeholder="Test subject line" />
+      </div>
+
+      <div class="row-2">
+        <div class="field-group">
+          <label for="priorityFlag">Priority Flag</label>
+          <select id="priorityFlag">
+            <option value="1">1 (High)</option>
+            <option value="2" selected>2 (Normal)</option>
+            <option value="3">3 (Low)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sendAt">Send At (epoch)</label>
+          <input id="sendAt" type="number" min="0" step="1" placeholder="1700743800" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Tracking &amp; Mail Settings</label>
+        <div class="checks-grid">
+          <label class="check-item"><input id="trackClick" type="checkbox" checked /> Click</label>
+          <label class="check-item"><input id="trackOpen" type="checkbox" checked /> Open</label>
+          <label class="check-item"><input id="trackSub" type="checkbox" checked /> Subscription</label>
+          <label class="check-item"><input id="mailHepf" type="checkbox" checked /> HEPF</label>
+          <label class="check-item"><input id="mailSto" type="checkbox" /> STO</label>
+        </div>
+        <div id="stoFields" class="sto-fields">
+          <div class="row-2">
+            <div class="field-group">
+              <label for="stoEndTime">STO End Time</label>
+              <input id="stoEndTime" type="number" min="0" step="1" placeholder="1697650200" />
+            </div>
+            <div class="field-group">
+              <label for="stoCustomTime">STO Custom Time</label>
+              <input id="stoCustomTime" type="number" min="0" step="1" placeholder="1697650200" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="createErrorMsg" class="error-msg"></div>
+    </div>
+
+    <div class="form-panel">
+      <div class="field-group">
+        <label for="newEmailName"><span class="req">*</span>Message Name</label>
+        <input id="newEmailName" type="text" placeholder="Netcore Order Template" />
+      </div>
+      <div class="field-group">
+        <label for="tagsInput">Tags (koma)</label>
+        <input id="tagsInput" type="text" placeholder="Order, VIP" />
+      </div>
+      <div class="field-group">
+        <label for="newEmailDescription">Description</label>
+        <textarea id="newEmailDescription" style="min-height: 60px;" placeholder="Deskripsi email"></textarea>
       </div>
     </div>
 
