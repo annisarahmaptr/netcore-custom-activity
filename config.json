@@ -1,31 +1,37 @@
 {
   "workflowApiVersion": "1.1",
   "metaData": {
-    "icon": "https://netcore-custom-activit.vercel.app/icon.png",
-    "category": "message",
-    "isConfigured": false
+    "icon": "images/icon.png",
+    "category": "message"
   },
   "type": "REST",
   "lang": {
     "en-US": {
       "name": "Netcore Email",
-      "description": "Kirim email via Netcore (Template / HTML) dari Journey Builder"
+      "description": "Kirim email via Netcore v6"
     }
   },
   "arguments": {
     "execute": {
-      "inArguments": [],
-      "outArguments": [],
+      "inArguments": [
+        { "email": "{{Event.DEAudience-xxxx.EmailAddress}}" },
+        { "recipientName": "{{Event.DEAudience-xxxx.FirstName}}" },
+        {
+          "attributes": {
+            "NAME": "{{Event.DEAudience-xxxx.FirstName}}"
+          }
+        }
+      ],
+      "outArguments": [
+        { "messageId": "" }
+      ],
       "url": "https://netcore-custom-activit.vercel.app/api/execute",
       "verb": "POST",
-      "body": "",
-      "header": "",
       "format": "json",
       "useJwt": false,
       "timeout": 10000,
-      "retryCount": 0,
-      "retryDelay": 0,
-      "concurrentRequests": 5
+      "retryCount": 2,
+      "retryDelay": 1000
     }
   },
   "configurationArguments": {
@@ -43,39 +49,19 @@
       "url": "https://netcore-custom-activit.vercel.app/api/validate",
       "verb": "POST",
       "useJwt": false
-    },
-    "stop": {
-      "url": "https://netcore-custom-activit.vercel.app/api/stop",
-      "verb": "POST",
-      "useJwt": false
     }
   },
-  "wizardSteps": [
-    {
-      "label": "Configuration",
-      "active": true
-    }
-  ],
   "userInterfaces": {
     "configModal": {
-      "height": 540,
-      "width": 560,
+      "height": 640,
+      "width": 540,
       "fullscreen": false
-    }
-  },
-  "schema": {
-    "arguments": {
-      "execute": {
-        "inArguments": [],
-        "outArguments": []
-      }
     }
   },
   "edit": {
     "url": "https://netcore-custom-activit.vercel.app/index.html",
-    "height": 540,
-    "width": 560,
+    "height": 640,
+    "width": 540,
     "isRequired": true
-  },
-  "url": "https://netcore-custom-activit.vercel.app/index.html"
+  }
 }

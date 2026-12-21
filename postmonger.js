@@ -15,7 +15,6 @@
 	} else if (typeof exports === 'object') {
 		module.exports = factory(root);
 	} else {
-		// OR use browser globals if AMD is not present
 		root.Postmonger = factory(root);
 	}
 }(this, function (root) {
