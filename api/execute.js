@@ -9,7 +9,6 @@ module.exports = async (req, res) => {
       (body.inArguments && Array.isArray(body.inArguments) && body.inArguments) ||
       [];
 
-    // Gabungkan semua objek di inArguments jadi 1 map
     const args = Object.assign({}, ...inArgsArray);
 
     const sendMode = args.sendMode === "template" ? "template" : "html";
