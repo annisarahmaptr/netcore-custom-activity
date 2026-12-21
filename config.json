@@ -58,8 +58,8 @@
   ],
   "userInterfaces": {
     "configModal": {
-      "height": 520,
-      "width": 460,
+      "height": 540,
+      "width": 560,
       "fullscreen": false
     }
   },
@@ -73,8 +73,8 @@
   },
   "edit": {
     "url": "https://netcore-custom-activit.vercel.app/index.html",
-    "height": 520,
-    "width": 460,
+    "height": 540,
+    "width": 560,
     "isRequired": true
   },
   "url": "https://netcore-custom-activit.vercel.app/index.html"
