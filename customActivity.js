@@ -1,63 +1,130 @@
-define(['postmonger'], function (Postmonger) {
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+    define(['postmonger'], factory);
+  } else {
+    factory(window.Postmonger);
+  }
+})(function (Postmonger) {
   'use strict';
+
+  if (!Postmonger || !Postmonger.Session) {
+    console.error('Postmonger tidak ter-load. Cek path postmonger.js');
+    return;
+  }
 
   const connection = new Postmonger.Session();
   let payload = {};
   let eventDefinitionKey = '';
 
-  function safeSetVal(id, val) {
-    const el = document.getElementById(id);
+  const byId = (id) => document.getElementById(id);
+  const setVal = (id, val) => {
+    const el = byId(id);
     if (el) el.value = val ?? '';
-  }
-
-  function safeSetChk(id, val) {
-    const el = document.getElementById(id);
+  };
+  const setChk = (id, val) => {
+    const el = byId(id);
     if (el) el.checked = Boolean(val);
+  };
+
+  function toggleStoFields() {
+    const stoEl = byId('mailSto');
+    const box = byId('stoFields');
+    if (box) box.classList.toggle('active', Boolean(stoEl?.checked));
   }
 
-  function bindEvents() {
+  function openEditor(mode) {
+    setVal('sendModeSelect', mode === 'html' ? 'html' : 'template');
+    const title = byId('createViewTitle');
+    if (title) title.textContent = mode === 'html' ? 'Configure HTML' : 'Configure Template';
+    byId('summaryView')?.classList.add('hidden');
+    byId('createMessageView')?.classList.add('active');
+    toggleStoFields();
+  }
+
+  function closeEditor() {
+    byId('createMessageView')?.classList.remove('active');
+    byId('summaryView')?.classList.remove('hidden');
+  }
+
+  function updateSummaryCard() {
+    const name = byId('newEmailName')?.value?.trim() || byId('activityName')?.value?.trim();
+    const mode = byId('sendModeSelect')?.value || 'template';
+    const subject = byId('subject')?.value?.trim() || '-';
+    const fromEmail = byId('fromEmail')?.value?.trim() || '-';
+    const emptyEl = byId('emptyMessageState');
+    const cardEl = byId('selectedMessageCard');
+
+    if (!name && !byId('templateId')?.value && !byId('htmlContent')?.value) {
+      if (emptyEl) emptyEl.style.display = '';
+      if (cardEl) cardEl.style.display = 'none';
+      return;
+    }
+
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (cardEl) cardEl.style.display = 'flex';
+    const titleEl = byId('selectedMessageName');
+    const metaEl = byId('selectedMessageMeta');
+    if (titleEl) titleEl.textContent = name || 'Netcore Message';
+    if (metaEl) metaEl.textContent = `Mode: ${mode.toUpperCase()} • From: ${fromEmail} • Subject: ${subject}`;
+  }
+
+  function bindUiEvents() {
+    byId('btnChooseTemplate')?.addEventListener('click', () => openEditor('template'));
+    byId('btnChooseHtml')?.addEventListener('click', () => openEditor('html'));
+    byId('btnEditTemplate')?.addEventListener('click', () => openEditor('template'));
+    byId('btnEditHtml')?.addEventListener('click', () => openEditor('html'));
+    byId('backFromCreateBtn')?.addEventListener('click', closeEditor);
+    byId('cancelCreateEmailBtn')?.addEventListener('click', closeEditor);
+    byId('mailSto')?.addEventListener('change', toggleStoFields);
+
+    byId('saveCreateEmailBtn')?.addEventListener('click', () => {
+      updateSummaryCard();
+      closeEditor();
+    });
+  }
+
+  function bindPostmongerEvents() {
     connection.on('initActivity', function (data) {
       try {
         if (data) payload = data;
-        const executeArgs = payload?.arguments?.execute?.inArguments || [];
-        const merged = executeArgs.reduce((acc, item) => ({ ...acc, ...(item || {}) }), {});
+        const inArgs = payload?.arguments?.execute?.inArguments || [];
+        const merged = inArgs.reduce((acc, item) => ({ ...acc, ...(item || {}) }), {});
 
-        safeSetVal('activityName', payload?.name || 'Netcore Email');
-        safeSetVal('description', merged.description || 'Kirim email via Netcore');
-        safeSetVal('sendMode', merged.sendMode || 'template');
-        safeSetVal('contentType', merged.contentType || 'html');
-        safeSetVal('templateId', merged.templateId || '');
-        safeSetVal('version', merged.version || '1');
-        safeSetVal('htmlContent', merged.htmlContent || '');
-        safeSetVal('fromEmail', merged.fromEmail || '');
-        safeSetVal('fromName', merged.fromName || '');
-        safeSetVal('replyToEmail', merged.replyToEmail || '');
-        safeSetVal('replyToName', merged.replyToName || '');
-        safeSetVal('subject', merged.subject || '');
-        safeSetVal('priorityFlag', merged.priorityFlag || '2');
-        safeSetVal('sendAt', merged.sendAt || '');
-        safeSetChk('trackClick', merged.click ?? true);
-        safeSetChk('trackOpen', merged.open ?? true);
-        safeSetChk('trackSubscription', merged.subscription ?? true);
-        safeSetChk('mailHepf', merged.hepf ?? true);
-        safeSetChk('mailSto', merged.sto ?? false);
-        safeSetVal('stoAction', merged.stoAction || 'end_time');
-        safeSetVal('stoEndTime', merged.stoEndTime || '');
-        safeSetVal('stoCustomTime', merged.stoCustomTime || '');
-        safeSetChk('mailAmplets', merged.amplets ?? false);
-        safeSetVal('messageName', merged.messageName || '');
-        safeSetVal('tags', merged.tags || '');
-        safeSetVal('cc', merged.cc || '');
-        safeSetVal('bcc', merged.bcc || '');
+        setVal('activityName', payload?.name || 'Netcore Email');
+        setVal('activityDescription', merged.description || 'Kirim email via Netcore');
+        setVal('sendModeSelect', merged.sendMode || 'template');
+        setVal('templateId', merged.templateId || '');
+        setVal('templateVersion', merged.version || '1');
+        setVal('htmlContent', merged.htmlContent || '');
+        setVal('fromEmail', merged.fromEmail || '');
+        setVal('fromName', merged.fromName || '');
+        setVal('replyToEmail', merged.replyToEmail || '');
+        setVal('replyToName', merged.replyToName || '');
+        setVal('subject', merged.subject || '');
+        setVal('priorityFlag', merged.priorityFlag || '2');
+        setVal('sendAt', merged.sendAt || '');
+        setChk('trackClick', merged.click ?? true);
+        setChk('trackOpen', merged.open ?? true);
+        setChk('trackSub', merged.subscription ?? true);
+        setChk('mailHepf', merged.hepf ?? true);
+        setChk('mailSto', merged.sto ?? false);
+        setVal('stoEndTime', merged.stoEndTime || '');
+        setVal('stoCustomTime', merged.stoCustomTime || '');
+        setVal('newEmailName', merged.messageName || '');
+        setVal('tagsInput', merged.tags || '');
+        setVal('newEmailDescription', merged.description || '');
+
+        toggleStoFields();
+        updateSummaryCard();
       } catch (err) {
         console.error('initActivity error:', err);
       }
     });
 
     connection.on('requestedInteraction', function (interaction) {
-      const events = interaction?.triggers || [];
-      if (events[0]?.metaData?.eventDefinitionKey) {
-        eventDefinitionKey = events[0].metaData.eventDefinitionKey;
+      const triggers = interaction?.triggers || [];
+      if (triggers[0]?.metaData?.eventDefinitionKey) {
+        eventDefinitionKey = triggers[0].metaData.eventDefinitionKey;
       }
     });
 
@@ -66,40 +133,38 @@ define(['postmonger'], function (Postmonger) {
         ? `{{Event.${eventDefinitionKey}.`
         : '{{Event.DEAudience-xxxx.';
 
-      payload.name = document.getElementById('activityName')?.value?.trim() || 'Netcore Email';
+      payload.name = byId('activityName')?.value?.trim() || 'Netcore Email';
       payload.metaData = { ...(payload.metaData || {}), isConfigured: true };
       payload.arguments = payload.arguments || {};
       payload.arguments.execute = payload.arguments.execute || {};
+
+      const sendMode = byId('sendModeSelect')?.value || 'template';
       payload.arguments.execute.inArguments = [
         { email: `${prefix}EmailAddress}}` },
         { recipientName: `${prefix}FirstName}}` },
         {
-          description: document.getElementById('description')?.value?.trim() || '',
-          sendMode: document.getElementById('sendMode')?.value || 'template',
-          contentType: document.getElementById('contentType')?.value || 'html',
-          templateId: document.getElementById('templateId')?.value?.trim() || '',
-          version: document.getElementById('version')?.value?.trim() || '1',
-          htmlContent: document.getElementById('htmlContent')?.value || '',
-          fromEmail: document.getElementById('fromEmail')?.value?.trim() || '',
-          fromName: document.getElementById('fromName')?.value?.trim() || '',
-          replyToEmail: document.getElementById('replyToEmail')?.value?.trim() || '',
-          replyToName: document.getElementById('replyToName')?.value?.trim() || '',
-          subject: document.getElementById('subject')?.value?.trim() || '',
-          priorityFlag: document.getElementById('priorityFlag')?.value || '2',
-          sendAt: document.getElementById('sendAt')?.value?.trim() || '',
-          click: Boolean(document.getElementById('trackClick')?.checked),
-          open: Boolean(document.getElementById('trackOpen')?.checked),
-          subscription: Boolean(document.getElementById('trackSubscription')?.checked),
-          hepf: Boolean(document.getElementById('mailHepf')?.checked),
-          sto: Boolean(document.getElementById('mailSto')?.checked),
-          stoAction: document.getElementById('stoAction')?.value || 'end_time',
-          stoEndTime: document.getElementById('stoEndTime')?.value?.trim() || '',
-          stoCustomTime: document.getElementById('stoCustomTime')?.value?.trim() || '',
-          amplets: Boolean(document.getElementById('mailAmplets')?.checked),
-          messageName: document.getElementById('messageName')?.value?.trim() || '',
-          tags: document.getElementById('tags')?.value?.trim() || '',
-          cc: document.getElementById('cc')?.value?.trim() || '',
-          bcc: document.getElementById('bcc')?.value?.trim() || '',
+          description: byId('activityDescription')?.value?.trim() || '',
+          sendMode,
+          contentType: sendMode === 'html' ? 'html' : 'html',
+          templateId: byId('templateId')?.value?.trim() || '',
+          version: byId('templateVersion')?.value?.trim() || '1',
+          htmlContent: byId('htmlContent')?.value || '',
+          fromEmail: byId('fromEmail')?.value?.trim() || '',
+          fromName: byId('fromName')?.value?.trim() || '',
+          replyToEmail: byId('replyToEmail')?.value?.trim() || '',
+          replyToName: byId('replyToName')?.value?.trim() || '',
+          subject: byId('subject')?.value?.trim() || '',
+          priorityFlag: byId('priorityFlag')?.value || '2',
+          sendAt: byId('sendAt')?.value?.trim() || '',
+          click: Boolean(byId('trackClick')?.checked),
+          open: Boolean(byId('trackOpen')?.checked),
+          subscription: Boolean(byId('trackSub')?.checked),
+          hepf: Boolean(byId('mailHepf')?.checked),
+          sto: Boolean(byId('mailSto')?.checked),
+          stoEndTime: byId('stoEndTime')?.value?.trim() || '',
+          stoCustomTime: byId('stoCustomTime')?.value?.trim() || '',
+          messageName: byId('newEmailName')?.value?.trim() || '',
+          tags: byId('tagsInput')?.value?.trim() || '',
         },
       ];
 
@@ -108,7 +173,8 @@ define(['postmonger'], function (Postmonger) {
   }
 
   function start() {
-    bindEvents();
+    bindUiEvents();
+    bindPostmongerEvents();
     connection.trigger('ready');
     connection.trigger('requestInteraction');
   }
