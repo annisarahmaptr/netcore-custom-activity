@@ -93,6 +93,7 @@
         setVal('activityName', payload?.name || 'Netcore Email');
         setVal('activityDescription', merged.description || 'Kirim email via Netcore');
         setVal('sendModeSelect', merged.sendMode || 'template');
+        setVal('contentType', merged.contentType || 'html');
         setVal('templateId', merged.templateId || '');
         setVal('templateVersion', merged.version || '1');
         setVal('htmlContent', merged.htmlContent || '');
@@ -108,11 +109,44 @@
         setChk('trackSub', merged.subscription ?? true);
         setChk('mailHepf', merged.hepf ?? true);
         setChk('mailSto', merged.sto ?? false);
+        setChk('mailAmplets', merged.amplets ?? false);
+        setVal('stoAction', merged.stoAction || 'end_time');
         setVal('stoEndTime', merged.stoEndTime || '');
         setVal('stoCustomTime', merged.stoCustomTime || '');
         setVal('newEmailName', merged.messageName || '');
         setVal('tagsInput', merged.tags || '');
         setVal('newEmailDescription', merged.description || '');
+        setVal('cc', merged.cc || '');
+        setVal('bcc', merged.bcc || '');
+        setVal('personalizationBcc', merged.personalizationBcc || '');
+        setVal('personalizationTags', merged.personalizationTags || '');
+        setVal('tokenTo', merged.tokenTo || '');
+        setVal('tokenCc', merged.tokenCc || '');
+        setVal('tokenBcc', merged.tokenBcc || '');
+        setVal(
+          'headersJson',
+          typeof merged.headers === 'string'
+            ? merged.headers
+            : JSON.stringify(merged.headers || {})
+        );
+        setVal(
+          'attributesJson',
+          typeof merged.attributes === 'string'
+            ? merged.attributes
+            : JSON.stringify(merged.attributes || {})
+        );
+        setVal(
+          'dynamicTemplateAttributesJson',
+          typeof merged.dynamicTemplateAttributes === 'string'
+            ? merged.dynamicTemplateAttributes
+            : JSON.stringify(merged.dynamicTemplateAttributes || {})
+        );
+        setVal(
+          'attachmentsJson',
+          typeof merged.attachments === 'string'
+            ? merged.attachments
+            : JSON.stringify(merged.attachments || [])
+        );
 
         toggleStoFields();
         updateSummaryCard();
@@ -145,7 +179,7 @@
         {
           description: byId('activityDescription')?.value?.trim() || '',
           sendMode,
-          contentType: sendMode === 'html' ? 'html' : 'html',
+          contentType: byId('contentType')?.value === 'amp' ? 'amp' : 'html',
           templateId: byId('templateId')?.value?.trim() || '',
           version: byId('templateVersion')?.value?.trim() || '1',
           htmlContent: byId('htmlContent')?.value || '',
@@ -161,10 +195,24 @@
           subscription: Boolean(byId('trackSub')?.checked),
           hepf: Boolean(byId('mailHepf')?.checked),
           sto: Boolean(byId('mailSto')?.checked),
+          amplets: Boolean(byId('mailAmplets')?.checked),
+          stoAction: byId('stoAction')?.value || 'end_time',
           stoEndTime: byId('stoEndTime')?.value?.trim() || '',
           stoCustomTime: byId('stoCustomTime')?.value?.trim() || '',
           messageName: byId('newEmailName')?.value?.trim() || '',
           tags: byId('tagsInput')?.value?.trim() || '',
+          cc: byId('cc')?.value?.trim() || '',
+          bcc: byId('bcc')?.value?.trim() || '',
+          personalizationBcc: byId('personalizationBcc')?.value?.trim() || '',
+          personalizationTags: byId('personalizationTags')?.value?.trim() || '',
+          tokenTo: byId('tokenTo')?.value?.trim() || '',
+          tokenCc: byId('tokenCc')?.value?.trim() || '',
+          tokenBcc: byId('tokenBcc')?.value?.trim() || '',
+          headers: byId('headersJson')?.value?.trim() || '{}',
+          attributes: byId('attributesJson')?.value?.trim() || '{}',
+          dynamicTemplateAttributes:
+            byId('dynamicTemplateAttributesJson')?.value?.trim() || '{}',
+          attachments: byId('attachmentsJson')?.value?.trim() || '[]',
         },
       ];
 
